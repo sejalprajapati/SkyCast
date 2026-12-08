@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkyCast | Advanced Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="script.js" defer></script>
+</head>
+<body>
+<div class="container">
+
+    <header>
+        <div class="logo">☁ SkyCast</div>
+
+        <div class="header-buttons">
+            <button id="themeBtn">🌙 Theme</button>
+            <button id="unitBtn">°C / °F</button>
+            <button id="locationBtn">📍 My Location</button>
+        </div>
+    </header>
+    <section class="hero">
+        <h1>Weather Intelligence</h1>
+        <p>Discover weather conditions around the world</p>
+
+        <div class="search-box">
+            <input type="text" id="cityInput"
+                   placeholder="Enter city name...">
+
+            <button id="searchBtn">Search</button>
+            <button id="voiceBtn" title="Voice search">🎤</button>
+        </div>
+
+        <p id="message"></p>
+    </section>
+
+    <main id="weatherContent" class="hidden">
+        <section class="current-weather panel">
+
+            <div>
+                <p id="localTime"></p>
+                <h2 id="cityName"></h2>
+                <p id="country"></p>
+
+                <h1 id="temperature"></h1>
+                <p id="condition"></p>
+                <p id="feelsLike"></p>
+            </div>
+
+            <div class="current-icon">
+                <span id="mainEmoji">☀️</span>
+            </div>
+
+        </section>
+        <h2 class="heading">Today's Highlights</h2>
+
+        <section class="details-grid">
+
+            <div class="card">
+                💧 Humidity
+                <h2 id="humidity">--</h2>
+            </div>
+
+            <div class="card">
+                💨 Wind Speed
+                <h2 id="wind">--</h2>
+            </div>
+
+            <div class="card">
+                🌡 Pressure
+                <h2 id="pressure">--</h2>
+            </div>
+
+            <div class="card">
+                ☀ UV Index
+                <h2 id="uv">--</h2>
+            </div>
+
+            <div class="card">
+                👁 Visibility
+                <h2 id="visibility">--</h2>
+            </div>
+
+            <div class="card">
+                🌫 Air Quality
+                <h2 id="aqi">--</h2>
+            </div>
+
+        </section>
+        <h2 class="heading">24-Hour Forecast</h2>
+
+        <section class="panel chart-panel">
+            <canvas id="weatherChart"></canvas>
+        </section>
+
+        <h2 class="heading">Sunrise & Sunset</h2>
+
+        <section class="details-grid">
+
+            <div class="card">
+                🌅 Sunrise
+                <h2 id="sunrise">--</h2>
+            </div>
+
+            <div class="card">
+                🌇 Sunset
+                <h2 id="sunset">--</h2>
+            </div>
+
+            <div class="card">
+                🌧 Rain Chance
+                <h2 id="rainChance">--</h2>
+            </div>
+
+        </section>
+        <h2 class="heading">
+            7-Day Weather Forecast
+        </h2>
+
+        <section id="forecast" class="forecast-grid"></section>
+        <h2 class="heading">Smart Weather Advice</h2>
+
+        <section class="panel">
+            <h3 id="adviceTitle">Weather Tips</h3>
+            <p id="advice"></p>
+        </section>
+        <h2 class="heading">Favourite Cities</h2>
+
+        <section class="panel">
+
+            <div class="favorite-input">
+                <input type="text" id="favoriteInput"
+                       placeholder="Enter city name">
+
+                <button id="addFavoriteBtn">+ Add</button>
+            </div>
+
+            <div id="favorites" class="chips"></div>
+
+        </section>
+        <h2 class="heading">Recent Searches</h2>
+
+        <section class="panel">
+
+            <div id="history" class="chips"></div>
+
+            <button id="clearHistoryBtn" class="secondary">
+                Clear History
+            </button>
+
+        </section>
+        <!-- Weather Map -->
+        <h2 class="heading">Weather Map</h2>
+
+        <section class="panel">
+            <div id="map"></div>
+        </section>
+
+        <!-- Weather Alerts -->
+        <h2 class="heading">Weather Alerts</h2>
+
+        <section class="panel" id="alerts">
+            Official weather alerts are not available from this data source.
+        </section>
+    </main>
+    <footer>
+        <h3>☁ SkyCast</h3>
+        <p>Advanced Weather Intelligence Dashboard</p>
+        <p>Powered by Open-Meteo</p>
+    </footer>
+</div>
+</body>
+</html>
+
+
